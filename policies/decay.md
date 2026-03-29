@@ -50,6 +50,21 @@ A daily note decays, but its nutrients — decisions, lessons, connections — g
 
 We learned this the hard way: 43 memory files, all frozen, none being read. The working memory was technically large and practically empty. Now we extract before things cool off, and the working set stays small and alive.
 
+## Rebalance Cycle
+
+Decay applies not just to daily notes but to the curated files themselves. MEMORY.md and rhizome.md grow continuously as agents extract and connect — without a size gate, they eventually bloat boot context and slow down every session.
+
+**Daily (heartbeat):** Check `wc -c MEMORY.md memory/rhizome.md`. If either exceeds ~8KB, archive and prune.
+
+**Weekly (deep review):**
+1. Cross-reference rhizome entries against the last week of daily notes and conversations
+2. Entries reinforced → keep (optionally refresh date)
+3. Entries untouched → drop (safe in archive)
+4. Scan archives for concepts that resurfaced → recover with fresh date
+5. MEMORY.md: audit for obsolete, resolved, or completed items
+
+**Recovery protocol:** Archives in `memory/archive/` are a retrieval pool, not just backups. If a pruned topic comes up in conversation, check the archive before answering. Re-adding recovered entries with current dates proves reinforcement — the forgetting system working as designed.
+
 ## Implementation
 
 See `scripts/memory-decay.sh` for automated temperature scoring.

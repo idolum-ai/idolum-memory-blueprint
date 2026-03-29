@@ -59,6 +59,24 @@ During reflection routines (see `policies/reflection.md`):
 
 Think of it like a human reviewing their journal and updating their mental model. The daily files are raw notes; MEMORY.md is curated understanding.
 
-## Size
+## Size Gate
 
-Keep it under 5,000 words. If it's growing beyond that, you're logging, not curating. Compress, restructure, or move sections to dedicated files (knowledge.md, decisions.md).
+**Threshold: ~8KB** (tested in production). Keep it under this. If it's growing beyond that, you're logging, not curating.
+
+When approaching the threshold:
+1. Archive: `cp MEMORY.md memory/archive/MEMORY-<date>.md`
+2. Remove completed items, resolved statuses, session-by-session logs
+3. Compress stale sections into one-liners or references to archived files
+4. Move detailed catalogs to dedicated files (knowledge.md, decisions.md)
+
+The archive copy is a retrieval pool — if a pruned topic comes up in conversation, check the archive for full context before answering. `memory_search` can find archived content when needed.
+
+### Daily Size Check (Heartbeat)
+
+Add a lightweight check to the heartbeat routine:
+
+```bash
+wc -c MEMORY.md memory/rhizome.md
+```
+
+If either exceeds 8KB, trigger a rebalance: archive → prune → commit. Track via `lastMemoryRebalance` in heartbeat state. This catches bloat early instead of waiting for a manual cleanup.
