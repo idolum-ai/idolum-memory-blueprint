@@ -3,12 +3,28 @@
 Schedule this to run periodically (every 30-60 minutes) via your agent framework's
 heartbeat or cron mechanism.
 
-## Memory Decay Check
-**Trigger:** Every heartbeat (lightweight)
+## Memory Rebalance
+**Trigger:** Daily (first heartbeat of the day), tracked via `lastMemoryRebalance` in heartbeat state
 
+### Daily Check (~2 min)
+1. Check sizes: `wc -c MEMORY.md memory/rhizome.md`
+2. **Threshold:** Either file > 8KB → rebalance
+3. If needed:
+   a. Archive: `cp <file> memory/archive/<file>-<date>.md`
+   b. MEMORY.md: remove completed items, compress stale sections
+   c. rhizome.md: drop entries not referenced in last 14 days
+4. Update `lastMemoryRebalance` timestamp
+
+### Weekly Deep Review (pick a day)
+1. Cross-reference rhizome against last week's conversations
+2. Reinforced entries → keep. Untouched → drop.
+3. Scan archives for resurfaced concepts → recover with fresh date
+4. MEMORY.md: anything obsolete, resolved, completed?
+
+### Memory Decay (daily notes)
 1. Run `bash scripts/memory-decay.sh stats` to see temperature distribution
-2. If any files are 🧊 frozen: run `prune` and evaluate candidates for archival
-3. During sessions: run `touch <file>` whenever reading a memory file
+2. If any files are 🧊 frozen: evaluate for archival
+3. During sessions: `touch <file>` when reading memory files (builds co-activation signal)
 
 ## Reflection Routine
 **Trigger:** If >6 hours since `lastReflection` in heartbeat state

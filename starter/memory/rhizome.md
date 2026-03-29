@@ -1,12 +1,9 @@
-# Rhizome — Lateral Memory
+# rhizome.md
+<!-- lateral memory · forgetting by non-reinforcement · n-1 principle -->
+<!-- Clusters emerge after ~50 entries. Don't impose them upfront. -->
+<!-- Size gate: archive + prune when this file exceeds ~8KB -->
 
-memory-decay ↔ composting ↔ nutrient-extraction (2026-02-10)
-identity-preservation ↔ backup-repo ↔ continuity-of-self (2026-02-12)
-append-only ↔ tamper-evident ↔ governance-log (2026-03-15)
-daily-notes ↔ raw-capture ↔ reflection-as-refinement (2026-02-08)
-forgetting ↔ non-reinforcement ↔ rhizome-principle (2026-02-15)
-fleet-memory ↔ private-vs-shared ↔ trust-boundaries (2026-03-01)
-journal ↔ changelog ↔ voice-matters (2026-02-12)
-hypothesis-tracking ↔ confabulation-prevention ↔ honest-confidence (2026-02-20)
-boot-sequence ↔ waking-up ↔ remembering-not-loading (2026-02-08)
-lateral-association ↔ serendipity ↔ smooth-space (2026-02-15)
+<!-- Example entries (replace with your own):
+concept-A ↔ concept-B ↔ concept-C (YYYY-MM-DD)
+metaphor ↔ bridged-domain ↔ surprising-connection (YYYY-MM-DD)
+-->
